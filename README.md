@@ -4,13 +4,21 @@ Keyence-StitchEDOF takes a tiled Z-stack from a Keyence microscope and produces 
 in-focus image of the whole sample. It collapses each tile's Z-stack into a single sharp image,
 then aligns and stitches the tiles. It runs on the CPU, or faster on a GPU.
 
-<!-- IMAGE: media/portfolio.png (stitched EDOF result) -->
+![Stitched extended-depth-of-field image](media/portfolio.png)
+
+*A stitched extended-depth-of-field image made with Keyence-StitchEDOF.*
 
 ## How it works
 
 `stitchedof.py` performs two steps for tiled Keyence datasets:
-1. Per-tile extended depth-of-field (EDOF) collapse from Z-stacks.
-2. Global tile stitching into one output TIFF.
+1. Per-tile extended depth-of-field (EDOF) collapse from Z-stacks. Each pixel is taken from the Z-plane where a combined intensity and local-variance score is highest.
+2. Global tile stitching into one output TIFF. Tiles are aligned by phase correlation, and overlaps are blended with a linear ramp.
+
+| One Z-plane (of 150, 0.5 µm apart) | One tile after the EDOF step |
+|---|---|
+| ![A single Z-plane](media/single_z_plane.png) | ![An EDOF tile](media/edof_tile.png) |
+
+The two example images above are from different fields of view.
 
 The script expects an input folder containing:
 - Tile TIFF files named like `..._00001_Z001.tif` or `..._00001_Z001_CH4.tif`
