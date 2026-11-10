@@ -1,5 +1,13 @@
 # Keyence-StitchEDOF
 
+Keyence-StitchEDOF takes a tiled Z-stack from a Keyence microscope and produces one
+in-focus image of the whole sample. It collapses each tile's Z-stack into a single sharp image,
+then aligns and stitches the tiles. It runs on the CPU, or faster on a GPU.
+
+<!-- IMAGE: media/portfolio.png (stitched EDOF result) -->
+
+## How it works
+
 `stitchedof.py` performs two steps for tiled Keyence datasets:
 1. Per-tile extended depth-of-field (EDOF) collapse from Z-stacks.
 2. Global tile stitching into one output TIFF.
@@ -11,7 +19,7 @@ The script expects an input folder containing:
 ## Requirements
 
 - Python packages: `numpy`, `tifffile`, `scipy`, `tqdm`, `torch`
-- CUDA-enabled PyTorch is optional but recommended for faster phase-correlation stitching.
+- CUDA-enabled PyTorch is optional; when a GPU is available it is used for both the EDOF step and phase-correlation stitching.
 
 PyTorch install:
 - https://pytorch.org/get-started/locally/
