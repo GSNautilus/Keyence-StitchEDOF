@@ -8,6 +8,10 @@ then aligns and stitches the tiles. It runs on the CPU, or faster on a GPU.
 
 *A stitched extended-depth-of-field image made with Keyence-StitchEDOF.*
 
+## Use
+
+Keyence-StitchEDOF makes the whole-section, in-focus images used for dendritic-spine counts in Golgi-Cox–stained tissue in the Mayer-Pröschel lab at the University of Rochester Medical Center. Lab members use it on their own Keyence datasets, and it is part of the image analysis in manuscripts now in preparation.
+
 ## How it works
 
 `stitchedof.py` performs two steps for tiled Keyence datasets:
